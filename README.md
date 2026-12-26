@@ -2,10 +2,16 @@
 
 English | [简体中文](README.zh-CN.md)
 
-Framework Loop is a Reviewer–Executor automation system driven by repository-backed governance.
-Its only active mainline is **1PCloop**: two isolated Codex identities on one Mac automatically
-compile tasks, implement changes, perform independent review, route repairs, stop at Human Gates,
-and advance auditable state.
+Framework Loop is infrastructure for long-running coding agents. Its active version, **1PCloop**,
+is a harness with two Codex agents: one writes the code, and the other checks the commit and tests
+before anything is accepted. It stops and asks a human when the evidence can't settle a question.
+
+**A real run.** While preparing a release of my
+[transcription app](https://github.com/smter6626/live_subtitle_generator), the coding agent
+reported 166/166 tests passing. The reviewer reran them, then rejected the change because a custom
+manifest could weaken a build check. The repair passed 170/170 and was rejected again: a symlinked
+`dist` folder could bring in an app built outside the repository. The third version passed 172/172
+and was accepted. [Run record](1PCloop/evidence-summaries/20260930T041657Z-42494.md)
 
 > **Project status**
 >

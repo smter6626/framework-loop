@@ -2,9 +2,15 @@
 
 [English](README.md) | 简体中文
 
-Framework Loop 是一个以 repository-backed governance 驱动的 Reviewer–Executor 自动化系统。
-当前唯一主线是 **1PCloop**：在一台 Mac 上使用两个隔离的 Codex identity，自动完成任务编译、
-代码执行、独立复核、修复循环、Human Gate 和可审计状态推进。
+Framework Loop 是给长时间运行的 coding agent 用的 infrastructure。当前使用的版本 **1PCloop**
+是一个 harness，里面有两个 Codex agent：一个写代码，另一个检查提交和测试，通过了才算接受。
+证据定不了的问题，它会停下来问人。
+
+**一次真实运行。** 给我的[转录 app](https://github.com/smter6626/live_subtitle_generator)
+准备发布时，写代码的 agent 报告 166/166 个测试全部通过。Reviewer 重跑后仍然驳回，因为传入自定义
+manifest 可以削弱一项构建检查。修复版 170/170 通过，又被驳回：如果 `dist` 文件夹是符号链接，
+就可能混进在仓库外构建的 app。第三版 172/172 通过，才被接受。
+[运行记录](1PCloop/evidence-summaries/20260930T041657Z-42494.md)
 
 > **项目状态**
 >
